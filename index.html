@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My School - Media Pembelajaran Interaktif Kelas III</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a; /* Navy */
+            --secondary-blue: #3b82f6; /* Blue */
+            --light-blue: #dbeafe; /* Light Blue BG */
+            --accent-yellow: #f59e0b; /* Yellow accent */
+            --accent-yellow-hover: #d97706;
+            --soft-pink: #fce7f3; /* Pink for Hero home */
+            --pink-accent: #db2777;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --success-green: #10b981;
+            --error-red: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--light-blue);
+            color: var(--text-dark);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ACCESSIBILITY FOCUS */
+        button:focus, a:focus, input:focus {
+            outline: 3px solid var(--accent-yellow);
+            outline-offset: 2px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 0.5rem 1rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--accent-yellow);
+        }
+
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: #93c5fd;
+            display: block;
+        }
+
+        /* TOP NAVIGATION */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+        }
+
+        .nav-links a.active {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            border-bottom: 2px solid var(--accent-yellow);
+        }
+
+        /* CONTROL BUTTONS (Header) */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--white);
+        }
+
+        .btn-control:hover {
+            background-color: var(--secondary-blue);
+            transform: scale(1.05);
+        }
+
+        .btn-control svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* HAMBURGER MENU */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.2rem;
+        }
+
+        /* MAIN LAYOUT CONTAINER */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* PAGES (SECTIONS) */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* UNIVERSAL CARDS & TYPOGRAPHY */
+        .card {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-yellow);
+            border-radius: 2px;
+        }
+
+        /* 1. BERANDA (PINK THEME) */
+        .hero-section {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, #fbcfe8 100%);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid #f9a8d4;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-tag {
+            background-color: var(--pink-accent);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            color: var(--primary-blue);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-yellow-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image svg {
+            width: 100%;
+            max-width: 380px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        /* PROGRESS DASHBOARD AT HOME */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            height: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            margin: 1rem 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-blue));
+            width: 0%;
+            transition: width 0.8s ease-out;
+            border-radius: 12px;
+        }
+
+        .progress-text-percent {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: var(--text-dark);
+            text-shadow: 0 0 4px var(--white);
+            font-size: 0.9rem;
+        }
+
+        .badges-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+            filter: grayscale(1);
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .badge-item.active {
+            filter: grayscale(0);
+            opacity: 1;
+            color: var(--primary-blue);
+        }
+
+        .badge-item svg {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 2. MATERI (TABS & INTERACTIVE ELEMENTS) */
+        .materi-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-tab {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--secondary-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-tab:hover, .btn-tab.active {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+        }
+
+        .materi-content-block {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .materi-content-block.active {
+            display: block;
+        }
+
+        /* TABLES IN MATERI */
+        .responsive-table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            font-size: 1.05rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .btn-speak {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .btn-speak:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-speak svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        /* FLASHCARDS */
+        .flashcard-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .flashcard {
+            width: 320px;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            border-radius: 20px;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border: 4px solid var(--primary-blue);
+        }
+
+        .flashcard-front {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .flashcard-back {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-img-placeholder {
+            width: 140px;
+            height: 140px;
+            background-color: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--secondary-blue);
+        }
+
+        .flashcard-front h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .flashcard-back p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-circle {
+            background-color: var(--white);
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary-blue);
+        }
+
+        .btn-circle:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* EXPLORATION MINI SIMULATION */
+        .simulation-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .sim-room-card {
+            background-color: var(--white);
+            border: 3px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .sim-room-card:hover, .sim-room-card.active {
+            border-color: var(--secondary-blue);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+            background-color: var(--light-blue);
+        }
+
+        .sim-room-card svg {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0.5rem;
+            fill: var(--primary-blue);
+        }
+
+        .sim-info-box {
+            background-color: var(--white);
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* 3. CONTOH SOAL */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .example-card {
+            background-color: var(--white);
+            border-top: 6px solid var(--accent-yellow);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .example-badge {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .example-question {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .example-explanation {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--success-green);
+        }
+
+        /* 4. KUIS & REGISTER */
+        .quiz-register {
+            max-width: 500px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-blue);
+        }
+
+        /* QUIZ ACTIVE VIEW */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .quiz-timer {
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quiz-progress-outer {
+            width: 100%;
+            background-color: #cbd5e1;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-inner {
+            height: 100%;
+            background-color: var(--success-green);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .reading-text-box {
+            background-color: #fef08a;
+            border: 2px solid #facc15;
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-size: 1.05rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .quiz-question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        /* OPTIONS GRID & MULTI-CHOICE */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-button {
+            background-color: var(--white);
+            border: 2px solid #cbd5e1;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .option-button:hover {
+            border-color: var(--secondary-blue);
+            background-color: var(--light-blue);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f1f5f9;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-button.selected {
+            border-color: var(--secondary-blue);
+            background-color: #eff6ff;
+        }
+
+        .option-button.correct {
+            border-color: var(--success-green);
+            background-color: #ecfdf5;
+        }
+
+        .option-button.wrong {
+            border-color: var(--error-red);
+            background-color: #fef2f2;
+        }
+
+        .quiz-feedback {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quiz-feedback.correct {
+            display: block;
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 2px solid var(--success-green);
+        }
+
+        .quiz-feedback.wrong {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 2px solid var(--error-red);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 5. SERTIFIKAT & GRAFIK (HASIL NILAI) */
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .results-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .certificate-container {
+            border: 15px double var(--primary-blue);
+            padding: 2.5rem;
+            background-color: #fffbeb;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cert-header {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-sub {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .cert-recipient {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--pink-accent);
+            text-decoration: underline;
+            margin-bottom: 1rem;
+        }
+
+        .cert-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cert-score-badge {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            font-weight: 900;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .cert-footer-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* 6. PENGEMBANG */
+        .developer-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media(min-width: 768px) {
+            .developer-grid {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .dev-photo-placeholder {
+            width: 180px;
+            height: 180px;
+            background-color: var(--soft-pink);
+            border: 6px solid var(--pink-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dev-photo-placeholder svg {
+            width: 90px;
+            height: 90px;
+            fill: var(--pink-accent);
+        }
+
+        .dev-info {
+            text-align: center;
+        }
+
+        @media(min-width: 768px) {
+            .dev-info {
+                text-align: left;
+            }
+        }
+
+        .dev-info h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .dev-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--pink-accent);
+            margin-bottom: 1rem;
+        }
+
+        .dev-badge {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        /* FOOTER KREDIT */
+        footer {
+            background-color: var(--primary-blue);
+            color: #93c5fd;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: auto;
+            border-top: 4px solid var(--accent-yellow);
+            font-size: 0.9rem;
+        }
+
+        /* MODAL POPUP */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* RESPONSIVE LAYOUTS */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-blue);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 0.8rem 1rem;
+                width: 100%;
+                border-radius: 8px;
+            }
+
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flashcard {
+                width: 100%;
+                max-width: 280px;
+                height: 340px;
+            }
+
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER WITH TOP NAV -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.55L12 15.89l6.11-3.34c.66-.36 1-.95 1-1.55v-.1L12 14.3 4.89 10.9v.1c0 .6.34 1.19 1 1.55z"/>
+                </svg>
+                <div>
+                    <span class="logo-title">My School</span>
+                    <span class="logo-subtitle">Kelas III SD - B. Inggris</span>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+
+            <nav id="navbar">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-target="home">Beranda</a></li>
+                    <li><a href="#" class="nav-link" data-target="materi">Materi</a></li>
+                    <li><a href="#" class="nav-link" data-target="contoh">Contoh Soal</a></li>
+                    <li><a href="#" class="nav-link" data-target="kuis">Kuis</a></li>
+                    <li><a href="#" class="nav-link" data-target="nilai">Hasil & Grafik</a></li>
+                    <li><a href="#" class="nav-link" data-target="dev">Pengembang</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls">
+                <button class="btn-control" id="btnBgm" title="Nyalakan Musik">
+                    <svg id="bgmIcon" viewBox="0 0 24 24">
+                        <!-- Sound Off Icon -->
+                        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.03c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                    </svg>
+                </button>
+                <button class="btn-control" id="btnFullscreen" title="Layar Penuh">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE WORKSPACE -->
+    <main>
+
+        <!-- 1. HOME / BERANDA PAGE (PINK THEME HERO) -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <span class="hero-tag">Welcome Back!</span>
+                    <h1 class="hero-title">Ayo Jelajahi Sekolah Kita!</h1>
+                    <p class="hero-desc">Mari belajar mengenal nama-nama ruangan dan orang-orang di sekolah dalam Bahasa Inggris dengan cara yang sangat menyenangkan!</p>
+                    <button class="btn-primary" onclick="navigateToPage('materi')">
+                        Mulai Belajar 
+                        <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <!-- Clean SVG Illustration of a School and Children -->
+                    <svg viewBox="0 0 400 300">
+                        <rect x="20" y="100" width="360" height="170" rx="10" fill="#cbd5e1"/>
+                        <rect x="40" y="60" width="320" height="60" rx="10" fill="#1e3a8a"/>
+                        <!-- Clock on school top -->
+                        <circle cx="200" cy="90" r="20" fill="#ffffff" stroke="#f59e0b" stroke-width="4"/>
+                        <path d="M200 80v10h10" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+                        <!-- Door -->
+                        <rect x="170" y="190" width="60" height="80" rx="5" fill="#f59e0b"/>
+                        <circle cx="215" cy="230" r="4" fill="#1e3a8a"/>
+                        <!-- Windows -->
+                        <rect x="60" y="140" width="60" height="40" rx="5" fill="#93c5fd"/>
+                        <rect x="280" y="140" width="60" height="40" rx="5" fill="#93c5fd"/>
+                        <!-- Roof triangle -->
+                        <polygon points="200,10 120,60 280,60" fill="#ef4444"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Dashboard Progress & Badge -->
+            <div class="dashboard-grid">
+                <div class="progress-card">
+                    <h3>Dashboard Kemajuan Belajar</h3>
+                    <p class="text-light">Selesaikan membaca semua materi dan kuis untuk meningkatkan persentase belajarmu!</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="globalProgressBar" style="width: 0%;"></div>
+                        <span class="progress-text-percent" id="globalProgressTxt">0% Selesai</span>
+                    </div>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; font-weight: 600;" id="progressTips">Ayo baca materi pertama untuk memulai!</p>
+                </div>
+
+                <div class="badges-card">
+                    <h3>Badge Pencapaian</h3>
+                    <div class="badge-grid">
+                        <div class="badge-item" id="badgeMateri">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" fill="white"/></svg>
+                            <span>Pembelajar Aktif</span>
+                        </div>
+                        <div class="badge-item" id="badgeKuis">
+                            <svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" fill="#db2777"/></svg>
+                            <span>Juara Kuis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MATERI (TABS, TABLES, FLASHCARDS, MINI SIMULATION) -->
+        <section id="materi" class="page">
+            <h1 class="section-title">Materi: My School (Sekolahku)</h1>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Halo adik-adik kelas 3! Mari kita belajar mengenal lingkungan sekolah kita dalam Bahasa Inggris. Pilih sub-materi di bawah ini untuk memulai!
+            </p>
+
+            <div class="materi-nav">
+                <button class="btn-tab active" onclick="switchMateriTab(0)">1. Ruangan Sekolah</button>
+                <button class="btn-tab" onclick="switchMateriTab(1)">2. Peran Orang</button>
+                <button class="btn-tab" onclick="switchMateriTab(2)">3. Keterampilan & Aktivitas</button>
+                <button class="btn-tab" onclick="switchMateriTab(3)">4. Tata Letak (Spatial)</button>
+                <button class="btn-tab" onclick="switchMateriTab(4)">5. Mini Simulasi</button>
+            </div>
+
+            <!-- Sub Tab 1: Rooms Table and Flashcards -->
+            <div id="materiTab-0" class="materi-content-block active">
+                <div class="card">
+                    <h3>Mengenal Ruangan di Sekolah (Common Rooms)</h3>
+                    <p>Di sekolah, ada banyak ruangan dengan fungsi yang berbeda-beda. Mari kita kenali namanya serta kegunaannya:</p>
+                    <div class="responsive-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Ruangan</th>
+                                    <th>Fungsi / Kegiatan (Purpose)</th>
+                                    <th>Lafalkan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Classroom</strong> (Kelas)</td>
+                                    <td>Tempat siswa belajar bersama guru.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Classroom')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Library</strong> (Perpustakaan)</td>
+                                    <td>Tempat untuk membaca dan meminjam buku.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Library')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Canteen</strong> (Kantin)</td>
+                                    <td>Tempat untuk membeli makanan dan minuman saat istirahat.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Canteen')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Laboratory (Lab)</strong> (Laboratorium)</td>
+                                    <td>Tempat untuk melakukan percobaan sains.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Laboratory')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Computer Room</strong> (Ruang Komputer)</td>
+                                    <td>Tempat untuk belajar menggunakan komputer.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Computer Room')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Principal's Office</strong> (Kantor Kepala Sekolah)</td>
+                                    <td>Ruangan tempat Kepala Sekolah bekerja.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Principal office')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Toilet</strong> (Kamar Kecil)</td>
+                                    <td>Tempat untuk buang air kecil/besar.</td>
+                                    <td><button class="btn-speak" onclick="speakText('Toilet')"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Lafalkan</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interactive Flashcard Sub-feature -->
+                <div class="card">
+                    <h3 style="text-align: center;">Kartu Pintar Ruangan Sekolah (Flashcard)</h3>
+                    <p style="text-align: center;" class="text-light">Klik kartu untuk melihat terjemahan dan fungsinya!</p>
+                    <div class="flashcard-wrapper">
+                        <div class="flashcard" id="roomCard" onclick="toggleFlashcard()">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <div class="flashcard-img-placeholder">
+                                        <svg viewBox="0 0 24 24" width="70" height="70" fill="#1e3a8a">
+                                            <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <h3 id="frontTitle">Classroom</h3>
+                                    <span style="font-size: 0.9rem; color: var(--pink-accent); font-weight: bold; background-color: var(--soft-pink); padding: 2px 8px; border-radius: 10px;">Lafalkan Inggris</span>
+                                </div>
+                                <div class="flashcard-back">
+                                    <h3 id="backTitle">Kelas</h3>
+                                    <p id="backDesc">Tempat siswa belajar bersama guru.</p>
+                                    <span style="font-size: 0.85rem; color: var(--primary-blue); font-style: italic;">Klik untuk kembali</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard-controls">
+                            <button class="btn-circle" onclick="prevFlashcard(); event.stopPropagation();">◀</button>
+                            <span id="flashcardIndicator" style="font-weight: bold; font-size: 1.1rem;">1 / 7</span>
+                            <button class="btn-circle" onclick="nextFlashcard(); event.stopPropagation();">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub Tab 2: Roles -->
+            <div id="materiTab-1" class="materi-content-block">
+                <div class="card">
+                    <h3>Siapa yang Ada di Ruangan Tersebut? (Roles of People)</h3>
+                    <p>Setiap ruangan memiliki "penghuni" yang punya peran sangat penting bagi jalannya aktivitas sekolah:</p>
+                    <div class="responsive-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tempat / Ruangan</th>
+                                    <th>Orang & Peran (Roles)</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>In the Classroom</strong></td>
+                                    <td><strong>Student</strong> & <strong>Teacher</strong></td>
+                                    <td>Siswa belajar bersama, dan guru membimbing serta memberi materi pelajaran.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>In the Library</strong></td>
+                                    <td><strong>Librarian</strong></td>
+                                    <td>Pustakawan bertugas menjaga buku dan membantu siswa meminjam buku.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>In the Canteen</strong></td>
+                                    <td><strong>Seller / Canteen Staff</strong></td>
+                                    <td>Penjual di kantin melayani pembeli saat jam istirahat sekolah.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>In the Principal's Office</strong></td>
+                                    <td><strong>Principal</strong></td>
+                                    <td>Kepala Sekolah yang memimpin jalannya seluruh kegiatan pembelajaran.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub Tab 3: Association -->
+            <div id="materiTab-2" class="materi-content-block">
+                <div class="card">
+                    <h3>Latihan Keterampilan: Mengaitkan Aktivitas (Association)</h3>
+                    <p>Mari hubungkan aktivitas kita sehari-hari dengan ruangan tempat melakukannya:</p>
+                    <div class="responsive-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aktivitas Belajar / Pertanyaan</th>
+                                    <th>Jawaban Letak Tempat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Where do you buy noodles?</td>
+                                    <td><strong>In the canteen.</strong> (Di kantin)</td>
+                                </tr>
+                                <tr>
+                                    <td>Where do you read story books?</td>
+                                    <td><strong>In the library.</strong> (Di perpustakaan)</td>
+                                </tr>
+                                <tr>
+                                    <td>Where do you use a microscope?</td>
+                                    <td><strong>In the laboratory.</strong> (Di laboratorium)</td>
+                                </tr>
+                                <tr>
+                                    <td>Where do you have computer lessons?</td>
+                                    <td><strong>In the computer room.</strong> (Di ruang komputer)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub Tab 4: Prepositions -->
+            <div id="materiTab-3" class="materi-content-block">
+                <div class="card">
+                    <h3>Memahami Tata Letak (Spatial Awareness)</h3>
+                    <p>Untuk menjelaskan letak suatu ruangan, kita bisa menggunakan kata depan penunjuk tempat (preposition):</p>
+                    <div class="example-grid" style="margin: 1.5rem 0;">
+                        <div class="example-card" style="border-top-color: var(--secondary-blue);">
+                            <span class="example-badge">Preposition 1</span>
+                            <div class="example-question">Next to</div>
+                            <div class="example-explanation">Berarti: <strong>Di Sebelah</strong></div>
+                        </div>
+                        <div class="example-card" style="border-top-color: var(--secondary-blue);">
+                            <span class="example-badge">Preposition 2</span>
+                            <div class="example-question">Between</div>
+                            <div class="example-explanation">Berarti: <strong>Di Antara</strong></div>
+                        </div>
+                        <div class="example-card" style="border-top-color: var(--secondary-blue);">
+                            <span class="example-badge">Preposition 3</span>
+                            <div class="example-question">In front of</div>
+                            <div class="example-explanation">Berarti: <strong>Di Depan</strong></div>
+                        </div>
+                        <div class="example-card" style="border-top-color: var(--secondary-blue);">
+                            <span class="example-badge">Preposition 4</span>
+                            <div class="example-question">Behind</div>
+                            <div class="example-explanation">Berarti: <strong>Di Belakang</strong></div>
+                        </div>
+                    </div>
+                    <div class="card" style="background-color: var(--light-blue);">
+                        <h4>Contoh Kalimat:</h4>
+                        <ul>
+                            <li><strong>The library is next to the classroom.</strong> (Perpustakaan ada di sebelah kelas.)</li>
+                            <li><strong>The canteen is behind the laboratory.</strong> (Kantin ada di belakang laboratorium.)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub Tab 5: Mini Simulation -->
+            <div id="materiTab-4" class="materi-content-block">
+                <div class="card">
+                    <h3>Mini Simulasi Sekolahku (Interactive School Map)</h3>
+                    <p>Klik salah satu ruangan di bawah ini untuk melihat simulasi visual dan mempelajari kegunaannya secara interaktif!</p>
+                    <div class="simulation-container">
+                        <div class="sim-grid">
+                            <div class="sim-room-card active" onclick="activateSimRoom('classroom', this)">
+                                <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                                <h4>Classroom</h4>
+                            </div>
+                            <div class="sim-room-card" onclick="activateSimRoom('library', this)">
+                                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                                <h4>Library</h4>
+                            </div>
+                            <div class="sim-room-card" onclick="activateSimRoom('canteen', this)">
+                                <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+                                <h4>Canteen</h4>
+                            </div>
+                            <div class="sim-room-card" onclick="activateSimRoom('lab', this)">
+                                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                                <h4>Laboratory</h4>
+                            </div>
+                            <div class="sim-room-card" onclick="activateSimRoom('computer', this)">
+                                <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                                <h4>Computer</h4>
+                            </div>
+                        </div>
+
+                        <div class="sim-info-box" id="simInfoBox">
+                            <h4 id="simRoomTitle">Classroom (Ruang Kelas)</h4>
+                            <p id="simRoomDesc" style="margin-bottom: 1rem;">Di sinilah para murid (Students) berkumpul dengan Guru (Teacher) untuk belajar berbagai mata pelajaran penting setiap harinya.</p>
+                            <div style="background-color: var(--soft-pink); padding: 0.8rem; border-radius: 8px;">
+                                <strong>Aktivitas Terkait:</strong> "I learn Math and English here with Mrs. Ana."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTOH SOAL PAGE -->
+        <section id="contoh" class="page">
+            <h1 class="section-title">Contoh Soal & Penjelasan</h1>
+            <p style="text-align: center; margin-bottom: 2rem;">Berikut adalah 4 contoh bentuk soal yang sering keluar beserta pembahasan lengkapnya.</p>
+
+            <div class="example-grid">
+                <!-- Contoh 1 -->
+                <div class="example-card">
+                    <span class="example-badge">Ruangan Sekolah</span>
+                    <div class="example-question">Where do you go if you want to read or borrow story books?</div>
+                    <p style="margin-bottom: 0.5rem;"><strong>Jawaban:</strong> Library</p>
+                    <div class="example-explanation">
+                        <strong>Pembahasan:</strong> <em>Library</em> adalah perpustakaan, yaitu ruangan khusus untuk membaca dan meminjam buku bacaan.
+                    </div>
+                </div>
+
+                <!-- Contoh 2 -->
+                <div class="example-card">
+                    <span class="example-badge">Peran Orang</span>
+                    <div class="example-question">Who is the person that leads the school?</div>
+                    <p style="margin-bottom: 0.5rem;"><strong>Jawaban:</strong> Principal</p>
+                    <div class="example-explanation">
+                        <strong>Pembahasan:</strong> Orang yang memimpin jalannya seluruh sekolah dan aktivitasnya disebut dengan <em>Principal</em> (Kepala Sekolah).
+                    </div>
+                </div>
+
+                <!-- Contoh 3 -->
+                <div class="example-card">
+                    <span class="example-badge">Aktivitas</span>
+                    <div class="example-question">You buy snacks and drinks in the...</div>
+                    <p style="margin-bottom: 0.5rem;"><strong>Jawaban:</strong> Canteen</p>
+                    <div class="example-explanation">
+                        <strong>Pembahasan:</strong> Kita membeli makanan ringan (snacks) dan minuman (drinks) di <em>canteen</em> (kantin) saat jam istirahat.
+                    </div>
+                </div>
+
+                <!-- Contoh 4 -->
+                <div class="example-card">
+                    <span class="example-badge">Tata Letak</span>
+                    <div class="example-question">The toilet is next to the computer room. What does "next to" mean?</div>
+                    <p style="margin-bottom: 0.5rem;"><strong>Jawaban:</strong> Di Sebelah</p>
+                    <div class="example-explanation">
+                        <strong>Pembahasan:</strong> Preposisi <em>"next to"</em> digunakan untuk menggambarkan letak objek yang berdampingan atau berada persis di sebelah objek lain.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KUIS (45 SOAL PILIHAN GANDA) -->
+        <section id="kuis" class="page">
+            <h1 class="section-title">Kuis Evaluasi My School</h1>
+
+            <!-- KUIS REGISTER VIEW -->
+            <div class="card quiz-register" id="quizRegisterArea">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="var(--primary-blue)" style="margin: 0 auto 1.5rem;">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                <h2>Daftar Peserta Kuis</h2>
+                <p class="text-light" style="margin-bottom: 1.5rem;">Tolong masukkan nama dan kelasmu untuk memulai kuis 45 soal ini.</p>
+
+                <div class="form-group">
+                    <label for="studentName">Nama Lengkap</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentClass">Kelas</label>
+                    <input type="text" id="studentClass" class="form-control" value="III (Tiga)" required>
+                </div>
+
+                <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;" onclick="startQuiz()">
+                    Mulai Ujian Kuis 🚀
+                </button>
+            </div>
+
+            <!-- KUIS SCREEN ACTIVE -->
+            <div class="card" id="quizActiveArea" style="display: none;">
+                <div class="quiz-header">
+                    <div>
+                        <span style="font-weight: bold; color: var(--primary-blue);" id="quizQuestionNumber">Soal 1 dari 45</span>
+                    </div>
+                    <div class="quiz-timer">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        <span id="quizTimeText">Waktu: 00:00</span>
+                    </div>
+                </div>
+
+                <div class="quiz-progress-outer">
+                    <div class="quiz-progress-inner" id="quizProgressBar"></div>
+                </div>
+
+                <!-- READING TEXT CONTAINER (Only shown on relevant questions) -->
+                <div class="reading-text-box" id="quizReadingBox" style="display: none;">
+                    <strong>Bacaan:</strong> <span id="quizReadingText"></span>
+                </div>
+
+                <div class="quiz-question-text" id="quizQuestionText">Menampilkan Pertanyaan...</div>
+
+                <div class="options-grid" id="quizOptionsArea">
+                    <!-- Option buttons will be injected here -->
+                </div>
+
+                <div class="quiz-feedback" id="quizFeedbackArea">
+                    Umpan balik jawaban benar/salah.
+                </div>
+
+                <div class="quiz-actions">
+                    <button class="btn-tab" style="border-color: #cbd5e1;" onclick="quitQuizConfirm()">Keluar Kuis</button>
+                    <button class="btn-primary" id="btnNextQuestion" onclick="submitOrNextQuestion()" disabled>Kirim Jawaban</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HASIL & GRAFIK (SERTIFIKAT) -->
+        <section id="nilai" class="page">
+            <h1 class="section-title">Hasil Nilai & Sertifikat</h1>
+
+            <!-- NO SCORE ALERT IF NOT FINISHED -->
+            <div class="card" id="noScoreArea" style="text-align: center; padding: 3rem 1.5rem;">
+                <svg width="80" height="80" fill="#cbd5e1" viewBox="0 0 24 24" style="margin: 0 auto 1.5rem;">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v8z"/>
+                </svg>
+                <h3>Kamu Belum Menyelesaikan Kuis!</h3>
+                <p class="text-light" style="margin-bottom: 1.5rem;">Selesaikan kuis 45 soal terlebih dahulu untuk mencetak sertifikat penghargaan pertamamu!</p>
+                <button class="btn-primary" onclick="navigateToPage('kuis')">Ke Halaman Kuis Sekarang</button>
+            </div>
+
+            <!-- SCORE GRAPH & CERTIFICATE VISUALIZER -->
+            <div class="results-container" id="resultsArea" style="display: none;">
+                <!-- Certificate -->
+                <div class="certificate-container" id="printCertArea">
+                    <div class="cert-header">Sertifikat Penghargaan</div>
+                    <div class="cert-sub">Diberikan sebagai apresiasi kepada:</div>
+                    <div class="cert-recipient" id="certStudentName">BUDI SANTOSO</div>
+                    <div class="cert-text">
+                        Telah berhasil menyelesaikan pembelajaran sumatif bahasa Inggris materi <br>
+                        <strong>"My School" (Sekolahku) Kelas III SD</strong><br>
+                        dengan pencapaian nilai kelulusan yang sangat baik.
+                    </div>
+                    <div class="cert-score-badge" id="certScore">100</div>
+                    <div class="cert-footer-info">
+                        <div>
+                            <strong>Bunda Ana</strong><br>
+                            Guru Pengampu B. Inggris
+                        </div>
+                        <div>
+                            <strong>GURU Di Rumah</strong><br>
+                            Media Belajar Mandiri
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Statistics & Charts -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="card">
+                        <h3>Statistik Hasil Belajar</h3>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-top: 1rem;">
+                            <div style="background-color: #ecfdf5; padding: 0.8rem; border-radius: 8px;">
+                                <span style="font-size: 0.8rem; font-weight: bold; color: var(--success-green);">BENAR</span>
+                                <h2 id="statsCorrect" style="color: var(--success-green); margin: 0;">0</h2>
+                            </div>
+                            <div style="background-color: #fef2f2; padding: 0.8rem; border-radius: 8px;">
+                                <span style="font-size: 0.8rem; font-weight: bold; color: var(--error-red);">SALAH</span>
+                                <h2 id="statsWrong" style="color: var(--error-red); margin: 0;">0</h2>
+                            </div>
+                            <div style="background-color: var(--light-blue); padding: 0.8rem; border-radius: 8px;">
+                                <span style="font-size: 0.8rem; font-weight: bold; color: var(--primary-blue);">SKOR</span>
+                                <h2 id="statsScore" style="color: var(--primary-blue); margin: 0;">0</h2>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.5rem; display: flex; gap: 10px;">
+                            <button class="btn-primary" style="flex: 1; justify-content: center;" onclick="window.print()">Cetak Sertifikat</button>
+                            <button class="btn-tab" style="flex: 1;" onclick="navigateToPage('kuis')">Ulangi Kuis</button>
+                        </div>
+                    </div>
+
+                    <!-- Score History Chart -->
+                    <div class="card">
+                        <h3>Grafik Perkembangan Nilai</h3>
+                        <p class="text-light" style="font-size: 0.85rem; margin-bottom: 1rem;">Memantau progres nilaimu dari pengerjaan kuis sebelumnya.</p>
+                        <div class="canvas-container">
+                            <canvas id="scoreChart" style="width: 100%; height: 100%;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PENGEMBANG PAGE -->
+        <section id="dev" class="page">
+            <h1 class="section-title">Profil Pengembang</h1>
+            <div class="card">
+                <div class="developer-grid">
+                    <div class="dev-photo-placeholder">
+                        <!-- Custom Teacher Avatar inside SVG -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                    </div>
+                    <div class="dev-info">
+                        <h2>Bunda Ana</h2>
+                        <div class="dev-title">GURU Di Rumah</div>
+                        <span class="dev-badge">MEDIA PEMBELAJARAN B.Ing Sumatif 1</span>
+                        <p style="color: var(--text-light); max-width: 600px;">
+                            Aplikasi interaktif ini dirancang khusus untuk mempermudah siswa-siswi kelas III Sekolah Dasar (SD) dalam memahami kosakata seputar lingkungan sekolah mereka ("My School"). Dilengkapi dengan simulasi, audio lafal mandiri, dan evaluasi komprehensif 45 soal untuk mempersiapkan ujian sumatif secara menyenangkan di rumah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CREDIT -->
+    <footer>
+        <p>&copy; 2026 Bunda Ana - GURU Di Rumah. Semua Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- INTERACTIVE ALERTS/MODAL BOX (Replacing window.alert) -->
+    <div class="modal" id="customAlertModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIconArea">
+                <!-- SVG Icon will be dynamic -->
+            </div>
+            <h3 id="modalAlertTitle" style="font-size: 1.5rem;">Perhatian!</h3>
+            <p id="modalAlertMessage" style="color: var(--text-light); margin-bottom: 1.5rem;"></p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-primary" id="modalBtnOk" onclick="closeCustomAlert()">OK</button>
+                <button class="btn-tab" id="modalBtnCancel" style="display: none;" onclick="closeCustomAlert()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO SYSTEM & JAVASCRIPT ENGINE -->
+    <script>
+        // GLOBALS AND DATA STRUCTURES
+        let learningProgress = {
+            materiRead: [false, false, false, false, false], // Track read tabs
+            bestScore: 0,
+            hasQuizCompleted: false
+        };
+
+        // 45 MULTIPLE CHOICE QUESTIONS
+        const quizQuestions = [
+            // Reading passage: Ihsan's School (Soal 1-5)
+            {
+                passage: "My name is Ihsan. My school is near my house. I ride a bike to my school. My school has thirty rooms. My favorite room is computer’s room. I often go there during computer lessons.",
+                q: "What is the writer’s name?",
+                options: ["Ikhsan", "Ihsan", "Ishan", "Ihsnan"],
+                ans: 1
+            },
+            {
+                passage: "My name is Ihsan. My school is near my house. I ride a bike to my school. My school has thirty rooms. My favorite room is computer’s room. I often go there during computer lessons.",
+                q: "Where is Ihsan’s school located?",
+                options: ["Far from his house", "Beside the market", "Near his house", "Behind his house"],
+                ans: 2
+            },
+            {
+                passage: "My name is Ihsan. My school is near my house. I ride a bike to my school. My school has thirty rooms. My favorite room is computer’s room. I often go there during computer lessons.",
+                q: "How does Ihsan get to school?",
+                options: ["By motorcycle", "By car", "By walking", "By bike"],
+                ans: 3
+            },
+            {
+                passage: "My name is Ihsan. My school is near my house. I ride a bike to my school. My school has thirty rooms. My favorite room is computer’s room. I often go there during computer lessons.",
+                q: "How many rooms does Ihsan’s school have?",
+                options: ["Thirteen rooms", "Thirty rooms", "Three rooms", "Thirty-three rooms"],
+                ans: 1
+            },
+            {
+                passage: "My name is Ihsan. My school is near my house. I ride a bike to my school. My school has thirty rooms. My favorite room is computer’s room. I often go there during computer lessons.",
+                q: "What is Ihsan’s favorite room?",
+                options: ["Library", "Teacher's office", "Computer’s room", "Classroom"],
+                ans: 2
+            },
+            // Reading passage: Daniel's School (Soal 6-8)
+            {
+                passage: "My name is Daniel. I am a third grade student. This is my school. My school is far from my house. I go to school by bike. There are many rooms in my school. My favorite room is the classroom.",
+                q: "What grade is Daniel in?",
+                options: ["First grade", "Second grade", "Third grade", "Fourth grade"],
+                ans: 2
+            },
+            {
+                passage: "My name is Daniel. I am a third grade student. This is my school. My school is far from my house. I go to school by bike. There are many rooms in my school. My favorite room is the classroom.",
+                q: "How does Daniel go to school?",
+                options: ["By bus", "By car", "By bike", "On foot"],
+                ans: 2
+            },
+            {
+                passage: "My name is Daniel. I am a third grade student. This is my school. My school is far from my house. I go to school by bike. There are many rooms in my school. My favorite room is the classroom.",
+                q: "What is Daniel’s favorite room in the school?",
+                options: ["Library", "Playground", "Classroom", "Gym"],
+                ans: 2
+            },
+            // Canteen & Laboratory selection (Soal 9-10)
+            {
+                q: "Which of the following are commonly found in the canteen?",
+                options: ["toilet and mirror", "stall and table", "microscope and flask", "bed and guitar"],
+                ans: 1
+            },
+            {
+                q: "Which of the following are commonly found in the laboratory?",
+                options: ["bed and guitar", "stall and mirror", "flask and microscope", "desk and pillow"],
+                ans: 2
+            },
+            // Additional 35 custom questions about the curriculum material
+            { q: "Where do we go if we want to buy food during break time?", options: ["Library", "Canteen", "Toilet", "Computer Room"], ans: 1 },
+            { q: "Where does the principal work in the school?", options: ["In the canteen", "In the principal's office", "In the laboratory", "In the library"], ans: 1 },
+            { q: "Who helps you search and borrow books in the library?", options: ["Librarian", "Principal", "Seller", "Student"], ans: 0 },
+            { q: "What do we do in the Computer Room?", options: ["We buy food", "We learn using computer", "We do science experiments", "We take a shower"], ans: 1 },
+            { q: "Where do students study daily with their teacher?", options: ["In the toilet", "In the classroom", "In the principal's office", "In the laboratory"], ans: 1 },
+            { q: "The library is ... the classroom. (Perpustakaan ada di sebelah ruang kelas)", options: ["behind", "next to", "between", "in front of"], ans: 1 },
+            { q: "We do science experiments using microscopes in the...", options: ["Library", "Laboratory", "Toilet", "Principal's Office"], ans: 1 },
+            { q: "The canteen is ... the laboratory. (Kantin ada di belakang laboratorium)", options: ["behind", "next to", "in front of", "between"], ans: 0 },
+            { q: "Who teaches the students in the classroom?", options: ["Student", "Seller", "Librarian", "Teacher"], ans: 3 },
+            { q: "The preposition 'Between' means...", options: ["Di depan", "Di antara", "Di belakang", "Di sebelah"], ans: 1 },
+            { q: "Where do you go if you need to wash your hands or use the restroom?", options: ["Computer Room", "Canteen", "Toilet", "Library"], ans: 2 },
+            { q: "Complete the sentence: 'The teacher stands ... the students.'", options: ["next to", "in front of", "behind", "between"], ans: 1 },
+            { q: "If school is far, Budi goes to school by...", options: ["riding a book", "riding a bike", "sleeping", "canteen"], ans: 1 },
+            { q: "In English, 'Kepala Sekolah' is...", options: ["Principal", "Teacher", "Librarian", "Student"], ans: 0 },
+            { q: "In English, 'Pustakawan' is...", options: ["Teacher", "Librarian", "Principal", "Seller"], ans: 1 },
+            { q: "Where do you buy noodles at school?", options: ["In the computer room", "In the library", "In the canteen", "In the laboratory"], ans: 2 },
+            { q: "What does 'Behind' mean in Indonesian?", options: ["Di depan", "Di belakang", "Di sebelah", "Di antara"], ans: 1 },
+            { q: "There are thirty ... in my school.", options: ["rooms", "bikes", "students", "teachers"], ans: 0 },
+            { q: "Who buys food in the canteen?", options: ["Librarian", "Principal", "Student", "Computer"], ans: 2 },
+            { q: "Complete: 'My school has a big library. I like to ... story books.'", options: ["eat", "read", "swim", "buy"], ans: 1 },
+            { q: "Where do we have computer lessons?", options: ["In the canteen", "In the computer room", "In the laboratory", "In the toilet"], ans: 1 },
+            { q: "Where is the canteen located if it is 'di depan kelas'?", options: ["Behind the classroom", "Next to the classroom", "In front of the classroom", "Between the classroom"], ans: 2 },
+            { q: "Who is working in the principal's office?", options: ["Teacher", "Principal", "Student", "Librarian"], ans: 1 },
+            { q: "In English, 'di sebelah' is...", options: ["between", "behind", "next to", "in front of"], ans: 2 },
+            { q: "We can see micro-organisms using a microscope in the...", options: ["Computer Room", "Library", "Canteen", "Laboratory"], ans: 3 },
+            { q: "How many rooms are there in Ihsan's school based on the text?", options: ["13", "30", "3", "33"], ans: 1 },
+            { q: "Daniel is in grade...", options: ["1", "2", "3", "4"], ans: 2 },
+            { q: "Who teaches English in the class?", options: ["Librarian", "Teacher", "Seller", "Student"], ans: 1 },
+            { q: "What is the purpose of the Library?", options: ["Buy food", "Read and borrow books", "Use computer", "Meet Principal"], ans: 1 },
+            { q: "Where do you put the bicycle?", options: ["In the toilet", "In the parking area", "In the computer room", "In the library"], ans: 1 },
+            { q: "If room A is in the middle of room B and C, it is ... room B and C.", options: ["behind", "next to", "between", "in front of"], ans: 2 },
+            { q: "We must keep the toilet...", options: ["dirty", "clean", "noisy", "dark"], ans: 1 },
+            { q: "Who serves the food in the canteen?", options: ["Canteen Seller", "Librarian", "Teacher", "Principal"], ans: 0 },
+            { q: "A student's duty is to...", options: ["teach", "play games all day", "study", "sell foods"], ans: 2 },
+            { q: "I ride a ... to my school.", options: ["car", "bus", "bike", "walk"], ans: 2 }
+        ];
+
+        // 7 FLASHCARD DATA
+        const flashcardsData = [
+            { english: "Classroom", indonesian: "Kelas", desc: "Tempat siswa belajar bersama guru." },
+            { english: "Library", indonesian: "Perpustakaan", desc: "Tempat untuk membaca dan meminjam buku." },
+            { english: "Canteen", indonesian: "Kantin", desc: "Tempat untuk membeli makanan dan minuman saat istirahat." },
+            { english: "Laboratory (Lab)", indonesian: "Laboratorium", desc: "Tempat untuk melakukan percobaan sains." },
+            { english: "Computer Room", indonesian: "Ruang Komputer", desc: "Tempat untuk belajar menggunakan komputer." },
+            { english: "Principal's Office", indonesian: "Kantor Kepsek", desc: "Ruangan tempat Kepala Sekolah bekerja." },
+            { english: "Toilet", indonesian: "Kamar Kecil", desc: "Tempat untuk buang air kecil/besar." }
+        ];
+
+        let currentFlashIndex = 0;
+
+        // WEB AUDIO SYSTEM (Synthesizing sounds procedurally)
+        let audioCtx = null;
+        let bgmInterval = null;
+        let isMuted = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Procedural Audio Synthesizer for Retro Game Effects
+        function playBeep(frequency, duration, type = "sine") {
+            if (isMuted) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = type;
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+            
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Sound Effects (SFX)
+        function playSfxClick() {
+            playBeep(600, 0.1, "triangle");
+        }
+
+        function playSfxCorrect() {
+            playBeep(523.25, 0.1); // C5
+            setTimeout(() => {
+                playBeep(659.25, 0.15); // E5
+                setTimeout(() => {
+                    playBeep(783.99, 0.3); // G5
+                }, 100);
+            }, 100);
+        }
+
+        function playSfxWrong() {
+            playBeep(220, 0.2, "sawtooth");
+            setTimeout(() => {
+                playBeep(147, 0.3, "sawtooth");
+            }, 150);
+        }
+
+        function playSfxDragSuccess() {
+            playBeep(440, 0.1);
+            setTimeout(() => {
+                playBeep(880, 0.1);
+            }, 80);
+        }
+
+        // BACKGROUND MUSIC SYNTHESIZER (Gentle loop)
+        function startBgm() {
+            initAudio();
+            if (bgmInterval) clearInterval(bgmInterval);
+            
+            let notes = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00]; // Pentatonic notes
+            let step = 0;
+
+            bgmInterval = setInterval(() => {
+                if (!isMuted) {
+                    let freq = notes[step % notes.length];
+                    playBeep(freq, 0.4, "sine");
+                    step++;
+                }
+            }, 1200);
+        }
+
+        // SPEECH SYNTHESIS (Lafalkan)
+        function speakText(text) {
+            playSfxClick();
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.pitch = 1.1; // Kid-friendly pitch
+                utterance.rate = 0.85; // Slightly slower
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showCustomAlert("Maaf", "Browser Anda tidak mendukung fitur pelafalan suara.");
+            }
+        }
+
+        // FULLSCREEN API TOGGLE
+        const btnFullscreen = document.getElementById("btnFullscreen");
+        btnFullscreen.addEventListener("click", () => {
+            playSfxClick();
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable full-screen mode: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        // BGM TOGGLE ACTION
+        const btnBgm = document.getElementById("btnBgm");
+        const bgmIcon = document.getElementById("bgmIcon");
+        btnBgm.addEventListener("click", () => {
+            isMuted = !isMuted;
+            if (isMuted) {
+                bgmIcon.innerHTML = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.03c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>`;
+                if (bgmInterval) clearInterval(bgmInterval);
+            } else {
+                bgmIcon.innerHTML = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
+                startBgm();
+            }
+        });
+
+        // NAVIGATION SYSTEM (SPA WITHOUT RELOAD)
+        const navLinks = document.querySelectorAll(".nav-link");
+        const pages = document.querySelectorAll(".page");
+        const navbar = document.getElementById("navbar");
+        const menuToggle = document.getElementById("menuToggle");
+
+        menuToggle.addEventListener("click", () => {
+            navbar.classList.toggle("active");
+        });
+
+        function navigateToPage(targetId) {
+            playSfxClick();
+            pages.forEach(p => p.classList.remove("active"));
+            navLinks.forEach(l => {
+                if (l.getAttribute("data-target") === targetId) {
+                    l.classList.add("active");
+                } else {
+                    l.classList.remove("active");
+                }
+            });
+
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) {
+                targetPage.classList.add("active");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            navbar.classList.remove("active");
+
+            // Custom specific page trigger logic
+            if (targetId === "nilai") {
+                renderResultsArea();
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const target = link.getAttribute("data-target");
+                navigateToPage(target);
+            });
+        });
+
+        // PROGRESS SYSTEM
+        function updateProgress() {
+            // Read status progress (5 tabs = 50% max weight)
+            let readCount = learningProgress.materiRead.filter(Boolean).length;
+            let readPercent = (readCount / 5) * 50;
+
+            // Quiz finished progress (50% max weight)
+            let quizPercent = learningProgress.hasQuizCompleted ? 50 : 0;
+
+            let totalPercent = Math.round(readPercent + quizPercent);
+
+            const bar = document.getElementById("globalProgressBar");
+            const txt = document.getElementById("globalProgressTxt");
+            const tips = document.getElementById("progressTips");
+
+            bar.style.width = `${totalPercent}%`;
+            txt.textContent = `${totalPercent}% Selesai`;
+
+            // Active Badges visually
+            if (readCount >= 3) {
+                document.getElementById("badgeMateri").classList.add("active");
+            }
+            if (learningProgress.hasQuizCompleted) {
+                document.getElementById("badgeKuis").classList.add("active");
+            }
+
+            // Customize tips text
+            if (totalPercent === 100) {
+                tips.textContent = "Luar biasa! Kamu adalah juara sekolah yang pintar!";
+            } else if (learningProgress.hasQuizCompleted) {
+                tips.textContent = "Kuis sudah selesai. Selesaikan membaca menu simulasi materi!";
+            } else if (readCount > 0) {
+                tips.textContent = "Bagus! Sekarang, coba tantang dirimu dengan mengerjakan Kuis.";
+            } else {
+                tips.textContent = "Ayo baca materi pertama untuk memulai belajar!";
+            }
+
+            // Save to LocalStorage
+            localStorage.setItem("mySchool_progress", JSON.stringify(learningProgress));
+        }
+
+        // SUB-TABS MATERI MANAGER
+        function switchMateriTab(index) {
+            playSfxClick();
+            const tabButtons = document.querySelectorAll(".btn-tab");
+            const tabBlocks = document.querySelectorAll(".materi-content-block");
+
+            tabButtons.forEach((btn, i) => {
+                if (i === index) btn.classList.add("active");
+                else btn.classList.remove("active");
+            });
+
+            tabBlocks.forEach((block, i) => {
+                if (i === index) block.classList.add("active");
+                else block.classList.remove("active");
+            });
+
+            // Mark this tab as read
+            learningProgress.materiRead[index] = true;
+            updateProgress();
+        }
+
+        // FLASHCARDS IMPLEMENTATION
+        function toggleFlashcard() {
+            playSfxClick();
+            const card = document.getElementById("roomCard");
+            card.classList.toggle("flipped");
+            
+            // Speak english when flipped back to front or active front
+            if (!card.classList.contains("flipped")) {
+                speakText(flashcardsData[currentFlashIndex].english);
+            }
+        }
+
+        function renderFlashcard() {
+            const current = flashcardsData[currentFlashIndex];
+            document.getElementById("frontTitle").textContent = current.english;
+            document.getElementById("backTitle").textContent = current.indonesian;
+            document.getElementById("backDesc").textContent = current.desc;
+            document.getElementById("flashcardIndicator").textContent = `${currentFlashIndex + 1} / ${flashcardsData.length}`;
+            
+            // Reset flipped state on change
+            document.getElementById("roomCard").classList.remove("flipped");
+        }
+
+        function nextFlashcard() {
+            playSfxClick();
+            currentFlashIndex = (currentFlashIndex + 1) % flashcardsData.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            playSfxClick();
+            currentFlashIndex = (currentFlashIndex - 1 + flashcardsData.length) % flashcardsData.length;
+            renderFlashcard();
+        }
+
+        // SIMULATION CONTROLLER
+        const simulationRooms = {
+            classroom: {
+                title: "Classroom (Ruang Kelas)",
+                desc: "Di sinilah para murid (Students) berkumpul dengan Guru (Teacher) untuk belajar berbagai mata pelajaran penting setiap harinya.",
+                activity: "Aktivitas: 'I learn Math and English here with Mrs. Ana.'"
+            },
+            library: {
+                title: "Library (Perpustakaan)",
+                desc: "Ruang tenang penuh dengan rak-rak buku cerita dan pelajaran. Pustakawan (Librarian) siap membantumu mencari petualangan membaca baru.",
+                activity: "Aktivitas: 'We read silent story books and borrow them here.'"
+            },
+            canteen: {
+                title: "Canteen (Kantin)",
+                desc: "Tempat favorit murid saat bel istirahat berbunyi! Kamu bisa membeli berbagai jajanan bergizi dan minuman menyegarkan dari penjual (Seller).",
+                activity: "Aktivitas: 'I buy fresh milk and bread at recess.'"
+            },
+            lab: {
+                title: "Laboratory (Laboratorium)",
+                desc: "Tempat penuh alat-alat sains menakjubkan seperti mikroskop dan tabung kimia untuk melakukan pembuktian ilmiah sederhana.",
+                activity: "Aktivitas: 'We look at tiny water drop under the microscope.'"
+            },
+            computer: {
+                title: "Computer Room (Ruang Komputer)",
+                desc: "Ruangan modern tempat barisan komputer berjejer rapi bagi siswa untuk belajar mengetik, menggambar digital, dan menjelajah internet aman.",
+                activity: "Aktivitas: 'I practice keyboard typing in computer class.'"
+            }
+        };
+
+        function activateSimRoom(roomId, element) {
+            playSfxDragSuccess();
+            // Deselect old
+            document.querySelectorAll(".sim-room-card").forEach(el => el.classList.remove("active"));
+            element.classList.add("active");
+
+            const room = simulationRooms[roomId];
+            document.getElementById("simRoomTitle").textContent = room.title;
+            document.getElementById("simRoomDesc").textContent = room.desc;
+            document.getElementById("simInfoBox").querySelector("div").textContent = room.activity;
+        }
+
+        // KUIS ENGINE (45 SOAL)
+        let quizState = {
+            currentIdx: 0,
+            answers: [], // User selected answers indexes
+            startTime: null,
+            timerInterval: null,
+            studentName: "",
+            studentClass: ""
+        };
+
+        function startQuiz() {
+            const nameInp = document.getElementById("studentName").value.trim();
+            const classInp = document.getElementById("studentClass").value.trim();
+
+            if (!nameInp) {
+                showCustomAlert("Pendaftaran", "Silakan masukkan nama lengkapmu terlebih dahulu!");
+                return;
+            }
+
+            playSfxClick();
+            quizState.studentName = nameInp;
+            quizState.studentClass = classInp;
+            quizState.currentIdx = 0;
+            quizState.answers = [];
+            quizState.startTime = new Date();
+
+            // Hide registration, show active quiz
+            document.getElementById("quizRegisterArea").style.display = "none";
+            document.getElementById("quizActiveArea").style.display = "block";
+
+            // Run timer
+            if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+            quizState.timerInterval = setInterval(updateQuizTimer, 1000);
+
+            showQuestion();
+        }
+
+        function updateQuizTimer() {
+            const diff = Math.floor((new Date() - quizState.startTime) / 1000);
+            const mins = String(Math.floor(diff / 60)).padStart(2, '0');
+            const secs = String(diff % 60).padStart(2, '0');
+            document.getElementById("quizTimeText").textContent = `Waktu: ${mins}:${secs}`;
+        }
+
+        function showQuestion() {
+            const qData = quizQuestions[quizState.currentIdx];
+            
+            // Set Progress
+            document.getElementById("quizQuestionNumber").textContent = `Soal ${quizState.currentIdx + 1} dari ${quizQuestions.length}`;
+            const percent = ((quizState.currentIdx) / quizQuestions.length) * 100;
+            document.getElementById("quizProgressBar").style.width = `${percent}%`;
+
+            // Setup reading text box if exists
+            const readingBox = document.getElementById("quizReadingBox");
+            if (qData.passage) {
+                readingBox.style.display = "block";
+                document.getElementById("quizReadingText").textContent = qData.passage;
+            } else {
+                readingBox.style.display = "none";
+            }
+
+            // Set question text
+            document.getElementById("quizQuestionText").textContent = qData.q;
+
+            // Render options
+            const optionsArea = document.getElementById("quizOptionsArea");
+            optionsArea.innerHTML = "";
+            document.getElementById("quizFeedbackArea").className = "quiz-feedback";
+
+            qData.options.forEach((opt, idx) => {
+                const letter = String.fromCharCode(65 + idx); // A, B, C, D
+                const button = document.createElement("button");
+                button.className = "option-button";
+                button.innerHTML = `
+                    <span class="option-letter">${letter}</span>
+                    <span>${opt}</span>
+                `;
+                button.onclick = () => selectOption(idx);
+                optionsArea.appendChild(button);
+            });
+
+            // Reset action buttons
+            const btnNext = document.getElementById("btnNextQuestion");
+            btnNext.textContent = "Kirim Jawaban";
+            btnNext.disabled = true;
+        }
+
+        let selectedOptionIdx = null;
+
+        function selectOption(idx) {
+            playSfxClick();
+            selectedOptionIdx = idx;
+            const buttons = document.querySelectorAll(".option-button");
+            buttons.forEach((btn, i) => {
+                if (i === idx) btn.classList.add("selected");
+                else btn.classList.remove("selected");
+            });
+            document.getElementById("btnNextQuestion").disabled = false;
+        }
+
+        function submitOrNextQuestion() {
+            const btnNext = document.getElementById("btnNextQuestion");
+            const qData = quizQuestions[quizState.currentIdx];
+
+            if (btnNext.textContent === "Kirim Jawaban") {
+                // Grade current answer
+                quizState.answers.push(selectedOptionIdx);
+                const isCorrect = (selectedOptionIdx === qData.ans);
+
+                const buttons = document.querySelectorAll(".option-button");
+                buttons.forEach((btn, i) => {
+                    btn.disabled = true;
+                    if (i === qData.ans) {
+                        btn.className = "option-button correct";
+                    } else if (i === selectedOptionIdx) {
+                        btn.className = "option-button wrong";
+                    }
+                });
+
+                const feedback = document.getElementById("quizFeedbackArea");
+                if (isCorrect) {
+                    playSfxCorrect();
+                    feedback.className = "quiz-feedback correct";
+                    feedback.textContent = "Jawabanmu Benar! Hebat sekali! 🎉";
+                } else {
+                    playSfxWrong();
+                    feedback.className = "quiz-feedback wrong";
+                    feedback.textContent = `Sayang sekali, masih kurang tepat. Jawaban yang benar adalah: ${String.fromCharCode(65 + qData.ans)}`;
+                }
+
+                btnNext.textContent = (quizState.currentIdx === quizQuestions.length - 1) ? "Lihat Hasil Akhir" : "Soal Berikutnya";
+            } else {
+                // Go to next or end
+                quizState.currentIdx++;
+                if (quizState.currentIdx < quizQuestions.length) {
+                    selectedOptionIdx = null;
+                    showQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(quizState.timerInterval);
+            playSfxCorrect();
+
+            // Calculate score
+            let correctCount = 0;
+            quizQuestions.forEach((q, i) => {
+                if (quizState.answers[i] === q.ans) correctCount++;
+            });
+
+            const score = Math.round((correctCount / quizQuestions.length) * 100);
+
+            // Update Progress State
+            learningProgress.hasQuizCompleted = true;
+            if (score > learningProgress.bestScore) {
+                learningProgress.bestScore = score;
+            }
+            updateProgress();
+
+            // Save Score History in localstorage for graph
+            let scoreHistory = JSON.parse(localStorage.getItem("mySchool_history")) || [];
+            scoreHistory.push({
+                date: new Date().toLocaleDateString(),
+                score: score,
+                correct: correctCount,
+                wrong: quizQuestions.length - correctCount
+            });
+            localStorage.setItem("mySchool_history", JSON.stringify(scoreHistory));
+
+            // Populate Certificate & Stats
+            document.getElementById("certStudentName").textContent = quizState.studentName.toUpperCase();
+            document.getElementById("certScore").textContent = score;
+
+            document.getElementById("statsCorrect").textContent = correctCount;
+            document.getElementById("statsWrong").textContent = quizQuestions.length - correctCount;
+            document.getElementById("statsScore").textContent = score;
+
+            // Reset view to Results Page
+            document.getElementById("quizActiveArea").style.display = "none";
+            document.getElementById("quizRegisterArea").style.display = "block";
+
+            navigateToPage("nilai");
+            
+            showCustomAlert("Selamat!", `Kuis Berhasil Diselesaikan, ${quizState.studentName}! Nilai akhir kamu adalah ${score}`);
+        }
+
+        function quitQuizConfirm() {
+            playSfxClick();
+            showCustomAlertConfirm("Batal Ujian", "Apakah kamu yakin ingin membatalkan kuis yang sedang berjalan?", () => {
+                clearInterval(quizState.timerInterval);
+                document.getElementById("quizActiveArea").style.display = "none";
+                document.getElementById("quizRegisterArea").style.display = "block";
+                navigateToPage("home");
+            });
+        }
+
+        // RENDER RESULTS AREA (CERTIFICATE & CANVAS GRAPH)
+        function renderResultsArea() {
+            if (!learningProgress.hasQuizCompleted) {
+                document.getElementById("noScoreArea").style.display = "block";
+                document.getElementById("resultsArea").style.display = "none";
+                return;
+            }
+
+            document.getElementById("noScoreArea").style.display = "none";
+            document.getElementById("resultsArea").style.display = "grid";
+
+            // Drawing canvas graph manually with Vanilla JS
+            drawPerformanceChart();
+        }
+
+        function drawPerformanceChart() {
+            const canvas = document.getElementById("scoreChart");
+            if (!canvas) return;
+
+            // Set dynamic canvas size resolution
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const history = JSON.parse(localStorage.getItem("mySchool_history")) || [];
+            if (history.length === 0) return;
+
+            // Margins
+            const padding = 40;
+            const chartWidth = canvas.width - padding * 2;
+            const chartHeight = canvas.height - padding * 2;
+
+            // Draw axis
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, canvas.height - padding);
+            ctx.lineTo(canvas.width - padding, canvas.height - padding);
+            ctx.stroke();
+
+            // Y-Axis Labels (0 to 100)
+            ctx.fillStyle = "#64748b";
+            ctx.font = "10px sans-serif";
+            ctx.textAlign = "right";
+            for (let i = 0; i <= 5; i++) {
+                let yVal = i * 20;
+                let yPos = canvas.height - padding - (yVal / 100) * chartHeight;
+                ctx.fillText(yVal, padding - 8, yPos + 3);
+                // Gridline
+                ctx.strokeStyle = "#f1f5f9";
+                ctx.beginPath();
+                ctx.moveTo(padding, yPos);
+                ctx.lineTo(canvas.width - padding, yPos);
+                ctx.stroke();
+            }
+
+            // Draw line chart connecting scores
+            if (history.length > 1) {
+                ctx.strokeStyle = "#3b82f6";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+
+                history.forEach((h, idx) => {
+                    let xPos = padding + (idx / (history.length - 1)) * chartWidth;
+                    let yPos = canvas.height - padding - (h.score / 100) * chartHeight;
+
+                    if (idx === 0) ctx.moveTo(xPos, yPos);
+                    else ctx.lineTo(xPos, yPos);
+                });
+                ctx.stroke();
+            }
+
+            // Draw data points
+            history.forEach((h, idx) => {
+                let xPos = padding + (history.length > 1 ? (idx / (history.length - 1)) * chartWidth : chartWidth / 2);
+                let yPos = canvas.height - padding - (h.score / 100) * chartHeight;
+
+                // Outer dot
+                ctx.fillStyle = "#1e3a8a";
+                ctx.beginPath();
+                ctx.arc(xPos, yPos, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Inner white dot
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(xPos, yPos, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Score text bubble
+                ctx.fillStyle = "#db2777";
+                ctx.font = "bold 10px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(h.score, xPos, yPos - 12);
+
+                // Date label below axis
+                ctx.fillStyle = "#64748b";
+                ctx.font = "8px sans-serif";
+                ctx.fillText(`Kuis ${idx + 1}`, xPos, canvas.height - padding + 15);
+            });
+        }
+
+        // CUSTOM MODAL ALERTS SYSTEM
+        let currentModalCallback = null;
+
+        function showCustomAlert(title, message) {
+            document.getElementById("modalAlertTitle").textContent = title;
+            document.getElementById("modalAlertMessage").textContent = message;
+            
+            // Set alert icon
+            document.getElementById("modalIconArea").innerHTML = `
+                <svg viewBox="0 0 24 24" fill="var(--secondary-blue)"><circle cx="12" cy="12" r="10"/><path d="M11 7h2v6h-2zm0 8h2v2h-2z" fill="white"/></svg>
+            `;
+
+            document.getElementById("modalBtnCancel").style.display = "none";
+            document.getElementById("customAlertModal").classList.add("active");
+        }
+
+        function showCustomAlertConfirm(title, message, onConfirm) {
+            document.getElementById("modalAlertTitle").textContent = title;
+            document.getElementById("modalAlertMessage").textContent = message;
+            
+            // Set question icon
+            document.getElementById("modalIconArea").innerHTML = `
+                <svg viewBox="0 0 24 24" fill="var(--accent-yellow)"><circle cx="12" cy="12" r="10"/><path d="M11 16h2v2h-2zm1-10c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" fill="white"/></svg>
+            `;
+
+            currentModalCallback = onConfirm;
+            document.getElementById("modalBtnCancel").style.display = "inline-block";
+            document.getElementById("customAlertModal").classList.add("active");
+        }
+
+        function closeCustomAlert() {
+            playSfxClick();
+            document.getElementById("customAlertModal").classList.remove("active");
+        }
+
+        document.getElementById("modalBtnOk").addEventListener("click", () => {
+            if (currentModalCallback) {
+                currentModalCallback();
+                currentModalCallback = null;
+            }
+        });
+
+        // LOAD PROGRESS ON STARTUP
+        window.addEventListener("load", () => {
+            let saved = localStorage.getItem("mySchool_progress");
+            if (saved) {
+                learningProgress = JSON.parse(saved);
+                updateProgress();
+            }
+
+            // Init the first flashcard
+            renderFlashcard();
+        });
+
+        // Redraw canvas on resize
+        window.addEventListener("resize", () => {
+            if (document.getElementById("nilai").classList.contains("active")) {
+                drawPerformanceChart();
+            }
+        });
+    </script>
+</body>
+</html>
